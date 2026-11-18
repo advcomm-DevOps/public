@@ -128,6 +128,27 @@
         border-top: 1px solid #e0e0e0;
         padding-top: 20px;
     }
+    table.data {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 12px 0 20px;
+        font-size: 15px;
+    }
+    table.data th, table.data td {
+        border: 1px solid #e0e0e0;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+    }
+    table.data th {
+        background: #f5f5f5;
+    }
+    .highlight {
+        border-left: 4px solid #2563eb;
+        background: #f3f7ff;
+        padding: 12px 16px;
+        margin: 16px 0;
+    }
   </style>
 </head>
 <body>
@@ -138,7 +159,7 @@
 <h1>Privacy Policy</h1>
 <p>scomm.ai Applications and Related Services</p>
 <p>Effective Date: February 06, 2026</p>
-<p>Last Updated: November 3, 2026</p>
+<p>Last Updated: November 18, 2026</p>
 </header>
       <nav aria-label="Table of contents">
     <h2>Table of Contents</h2>
@@ -154,6 +175,7 @@
       <li><a href="#relay-server-relay-scomm-ai">Relay Server (relay.scomm.ai)</a></li>
       <li><a href="#public-info-server-public-scomm-ai">Public Info Server (public.scomm.ai)</a></li>
       <li><a href="#download-server-d-scomm-ai">Download Server (d.scomm.ai)</a></li>
+      <li><a href="#static-asset-downloads">Static Asset Downloads (AI Models and Language Packs)</a></li>
       <li><a href="#client-applications-desktop-mobile">Scomm.AI Email Client</a></li>
       <li><a href="#google-api-usage-and-restricted-scopes">Google API Usage and Restricted Scopes</a></li>
       <li><a href="#data-use-restrictions">Data Use Restrictions</a></li>
@@ -254,7 +276,8 @@
         <li>Connect Server (connect.scomm.ai) - Connection management for SComm Connect</li>
         <li>Relay Server (relay.scomm.ai) - Data relay when P2P is not possible</li>
         <li>Public Info Server (public.scomm.ai) - Public resources and version information</li>
-        <li>Download Server (d.scomm.ai) - Application downloads and AI model distribution</li>
+        <li>Download Server (d.scomm.ai) - Application downloads</li>
+        <li>Static assets (AI models, language packs) - Downloaded from GitHub and Hugging Face, not from Scomm servers</li>
 
       </ul>
       <p>Client Application (Scomm.AI):</p>
@@ -668,18 +691,13 @@
         <li>MacOS applications</li>
       </ul>
       <p>Linux packages</p>
-      <p>AI Models:</p>
-      <ul>
-        <li>Machine learning models for local processing</li>
-      </ul>
-      <p>Model updates and improvements</p>
+      <p>AI models are not distributed from this server. See <a href="#static-asset-downloads">Static Asset Downloads</a>.</p>
       <h3>How It Works</h3>
       <ul>
         <li>User requests download from d.scomm.ai</li>
         <li>Server redirects to CloudFlare CDN links</li>
         <li>Actual download is served by CloudFlare CDN</li>
       </ul>
-      <p>AI models are hosted on CloudFlare CDN account</p>
       <h3>Data Collected</h3>
       <p>By Our Server:</p>
       <ul>
@@ -699,7 +717,6 @@
       <h3>Purpose</h3>
       <ul>
         <li>Distribute application installers</li>
-        <li>Provide AI model downloads for local processing</li>
         <li>Track download statistics (aggregate)</li>
         <li>Abuse prevention</li>
       </ul>
@@ -722,12 +739,11 @@
         <li>How the provider uses the data: the provider processes it under its own API terms and privacy policy. Please review the provider's policy before you allow it. Scomm does not sell this data and does not use it to train AI models.</li>
         <li>You can stop sharing at any time by deleting the connection in Settings &gt; AI Assistant, or by turning Sentria off.</li>
       </ul>
-      <p>Model Updates:</p>
+      <p>Model Downloads:</p>
       <ul>
-        <li>Users check for model updates periodically</li>
-        <li>Updates are downloaded from CloudFlare CDN</li>
+        <li>On-device models are downloaded only when you choose to download them, from GitHub and Hugging Face. See <a href="#static-asset-downloads">Static Asset Downloads</a>.</li>
       </ul>
-      <p>No personal data transmitted during update checks</p>
+      <p>No personal data is transmitted when models are downloaded.</p>
       <h3>Data Retention</h3>
       <dl>
         <dt>Download request logs</dt>
@@ -738,6 +754,49 @@
       <p>CloudFlare logs: Per CloudFlare&#x27;s retention policy</p>
       <h3>Legal Basis</h3>
       <p>Legitimate interest in software distribution and service improvement.</p>
+    </section>
+    <section id="static-asset-downloads">
+      <h2>STATIC ASSET DOWNLOADS (AI MODELS AND LANGUAGE PACKS)</h2>
+      <div class="highlight">
+        <p><strong>Scomm servers are never contacted for static assets.</strong> On-device AI models (voice input and Semantic Search) and language packs are downloaded from public hosting on GitHub and Hugging Face. Scomm does not receive your IP address, your email address, an installation ID, mailbox information or your app version when you download them.</p>
+      </div>
+      <h3>How It Works</h3>
+      <ul>
+        <li>Downloads happen only when you choose to download a model or language pack. The app does not check for or refresh these lists in the background.</li>
+        <li>For AI models, the app first reads a signed list of approved files from one fixed address on GitHub, the same address on every platform: <code>https://github.com/scomm-public/static-assets/releases/latest/download/manifest.json</code>.</li>
+        <li>The app checks the list's digital signature with a key built into the app. Each file has exactly one download link in that list, on Hugging Face. There is no fallback to any other source, including Scomm servers.</li>
+        <li>After a file is downloaded, the app checks its size, its cryptographic fingerprint (SHA-256) and its own signature against the bytes actually received. Only files that pass replace the previously installed version; anything else is discarded.</li>
+        <li>Language packs are downloaded from GitHub (<code>github.com/scomm-public/localizations</code>) and verified with their own signature in the same way.</li>
+      </ul>
+      <h3>Privacy from Scomm Is Not Network Anonymity</h3>
+      <p>Although GitHub and Hugging Face are external infrastructure, it is important to distinguish between privacy from Scomm and complete network anonymity. GitHub and Hugging Face collect request-related information, including IP addresses, under their own privacy policies. GitHub's documented interfaces for repository owners provide traffic statistics and asset download counts, so Scomm can see how many times a published file was downloaded in total, but not by whom.</p>
+      <table class="data">
+        <thead>
+          <tr><th>Information</th><th>Scomm servers receive</th><th>GitHub / Hugging Face may receive</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Your IP address</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Email address</td><td>No</td><td>Not supplied</td></tr>
+          <tr><td>Installation ID</td><td>No</td><td>Not supplied</td></tr>
+          <tr><td>Mailbox information</td><td>No</td><td>No</td></tr>
+          <tr><td>Installed application version</td><td>No</td><td>Not supplied</td></tr>
+          <tr><td>Time of the request</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Which file was requested</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Aggregate download count</td><td>Available to Scomm from GitHub</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <h3>Our Commitments</h3>
+      <ul>
+        <li>We never attach installation IDs, mailbox IDs or email addresses to these requests.</li>
+        <li>We never authenticate public asset requests, and the app sends no cookies with them.</li>
+        <li>We use the same list address for every supported platform.</li>
+        <li>The app does not include its version in request headers; every platform sends the same fixed identifier.</li>
+        <li>We do not add personalized query parameters to these addresses.</li>
+        <li>The app does not refresh these lists automatically; it fetches them only when you start a download.</li>
+        <li>The app never silently falls back to Scomm-operated servers.</li>
+      </ul>
+      <h3>Legal Basis</h3>
+      <p>Contractual necessity: providing the optional on-device features you choose to install.</p>
     </section>
     <section id="client-applications-desktop-mobile">
       <h2>CLIENT APPLICATION: Scomm.AI Email Client</h2>
