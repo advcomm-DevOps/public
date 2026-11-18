@@ -171,8 +171,6 @@
       <li><a href="#static-website-scomm-ai">Static Website (scomm.ai)</a></li>
       <li><a href="#billing-portal">Billing Portal</a></li>
       <li><a href="#public-key-server-pubkey-scomm-ai">Public Key Server (discovery.scomm.ai)</a></li>
-      <li><a href="#connect-server-connect-scomm-ai">Connect Server (connect.scomm.ai)</a></li>
-      <li><a href="#relay-server-relay-scomm-ai">Relay Server (relay.scomm.ai)</a></li>
       <li><a href="#public-info-server-public-scomm-ai">Public Info Server (public.scomm.ai)</a></li>
       <li><a href="#download-server-d-scomm-ai">Download Server (d.scomm.ai)</a></li>
       <li><a href="#static-asset-downloads">Static Asset Downloads (AI Models and Language Packs)</a></li>
@@ -208,7 +206,7 @@
       </dl>
       <ul>
         <li>Billing portal</li>
-        <li>Server infrastructure (pubkey, connect, relay, public info, download servers)</li>
+        <li>Server infrastructure (pubkey, public info, download servers)</li>
         <li>The Scomm.AI email client for desktop (Windows, MacOS, Linux)</li>
         <li>Scomm.AI for mobile (iOS, Android)</li>
         <li>Add-ons and paid features</li>
@@ -224,8 +222,6 @@
         <dd>The individual or entity that holds an active paid subscription and is responsible for payment.</dd>
         <dt>Using Party</dt>
         <dd>An individual authorized by a Paying Party to use the services. One Paying Party may add multiple Using Parties.</dd>
-        <dt>Provider Node</dt>
-        <dd>A device or server running the SComm Connect product that provides connectivity services.</dd>
         <dt>User ID</dt>
         <dd>A unique identifier assigned to each user account for authentication and service access.</dd>
         <dt>Device Identifier</dt>
@@ -234,14 +230,6 @@
         <dd>Authentication through third-party identity providers (Google, Microsoft, etc.).</dd>
         <dt>OTP (One-Time Password)</dt>
         <dd>A temporary password sent via email for authentication.</dd>
-        <dt>P2P (Peer-to-Peer)</dt>
-        <dd>Direct communication between two devices without routing through our servers.</dd>
-        <dt>SDP (Session Description Protocol)</dt>
-        <dd>WebRTC protocol used to establish peer-to-peer connections.</dd>
-        <dt>ICE (Interactive Connectivity Establishment)</dt>
-        <dd>Protocol for finding the best path for peer-to-peer communication.</dd>
-        <dt>DTLS-SRTP</dt>
-        <dd>Encryption protocol used to secure peer-to-peer data transfers.</dd>
         <dt>Canonicalized Email Address</dt>
         <dd>Email address converted to a standard format before hashing.</dd>
       </dl>
@@ -273,8 +261,6 @@
         <li>Static Website (www.scomm.ai) - Public information and marketing</li>
         <li>Billing Portal (billing.scomm.ai) - Subscription and payment management</li>
         <li>Public Key Server (discovery.scomm.ai) - Public key storage for encryption</li>
-        <li>Connect Server (connect.scomm.ai) - Connection management for SComm Connect</li>
-        <li>Relay Server (relay.scomm.ai) - Data relay when P2P is not possible</li>
         <li>Public Info Server (public.scomm.ai) - Public resources and version information</li>
         <li>Download Server (d.scomm.ai) - Application downloads</li>
         <li>Static assets (AI models, language packs) - Downloaded from GitHub and Hugging Face, not from Scomm servers</li>
@@ -470,160 +456,6 @@
         <li>Contractual necessity (to provide encryption services)</li>
       </ul>
       <p>Legitimate interest (secure communications)</p>
-    </section>
-    <section id="connect-server-connect-scomm-ai">
-      <h2>CONNECT SERVER (connect.scomm.ai)</h2>
-      <h3>Data Stored</h3>
-      <p>This server manages connections for the SComm Connect product:</p>
-      <p>Provider Node Information:</p>
-      <ul>
-        <li>Current IP address of Provider Nodes</li>
-        <li>Node online/offline status</li>
-        <li>Last connection timestamp</li>
-      </ul>
-      <p>Geographic location (inferred from IP, for routing optimization)</p>
-      <p>User Access Control:</p>
-      <ul>
-        <li>User IDs</li>
-        <li>Access Control Lists (which users can access which Provider Nodes)</li>
-        <li>Device identifiers for each user</li>
-      </ul>
-      <p>Multiple devices per user support</p>
-      <p>Connection Metadata:</p>
-      <ul>
-        <li>SDP (Session Description Protocol) offers</li>
-        <li>SDP answers</li>
-        <li>ICE (Interactive Connectivity Establishment) candidates</li>
-      </ul>
-      <p>WebRTC connection state</p>
-      <h3>Purpose of Data Processing</h3>
-      <ul>
-        <li>Facilitate peer-to-peer connections between users and Provider Nodes</li>
-        <li>Route SDP offers and answers through our server</li>
-        <li>Maintain Access Control Lists for security</li>
-        <li>Support multi-device access</li>
-      </ul>
-      <p>Optimize connection routing based on geographic location</p>
-      <h3>How Connections Work</h3>
-      <p>Peer-to-Peer (P2P) Communication:</p>
-      <ul>
-        <li>Most data communications go directly between two nodes (peer-to-peer)</li>
-        <li>Our server only facilitates the initial connection setup</li>
-      </ul>
-      <p>Once connected, data flows directly without passing through our servers</p>
-      <p>When Relay is Used:</p>
-      <ul>
-        <li>Only when P2P is technically impossible (strict firewalls, NAT traversal failures)</li>
-      </ul>
-      <p>Data is routed through relay.scomm.ai (see Section 9)</p>
-      <p>Encryption:</p>
-      <ul>
-        <li>All data transfers are fully encrypted using DTLS-SRTP</li>
-      </ul>
-      <p>End-to-end encryption ensures we cannot read the content</p>
-      <h3>Data Retention</h3>
-      <dl>
-        <dt>Active Provider Node IP addresses</dt>
-        <dd>While Provider Node is online</dd>
-        <dt>Offline Provider Nodes</dt>
-        <dd>IP address deleted after 24 hours</dd>
-        <dt>Access Control Lists</dt>
-        <dd>Until user modifies or deletes</dd>
-        <dt>Connection metadata (SDP/ICE)</dt>
-        <dd>Deleted immediately after connection established</dd>
-      </dl>
-      <p>Device identifiers: Until user removes device or deletes account</p>
-      <h3>Legal Basis</h3>
-      <ul>
-        <li>Contractual necessity (to provide SComm Connect service)</li>
-      </ul>
-      <p>Legitimate interest (network security and optimization)</p>
-    </section>
-    <section id="relay-server-relay-scomm-ai">
-      <h2>RELAY SERVER (relay.scomm.ai)</h2>
-      <h3>When Relay is Used</h3>
-      <p>The Relay Server is used only when direct peer-to-peer communication is not possible due to:</p>
-      <ul>
-        <li>Strict firewall configurations</li>
-        <li>NAT traversal failures</li>
-      </ul>
-      <p>Network topology restrictions</p>
-      <h3>Data Handled</h3>
-      <p>When data passes through our Relay servers:</p>
-      <p>Encrypted Data:</p>
-      <ul>
-        <li>All data is encrypted with DTLS-SRTP</li>
-        <li>We cannot decrypt or inspect the content</li>
-      </ul>
-      <p>Data is immediately forwarded to destination</p>
-      <p>All data transmitted between systems is encrypted in transit using industry-standard protocols, and any stored data is protected using appropriate security measures</p>
-      <p>Metadata Collected:</p>
-      <ul>
-        <li>Using Party ID (who is accessing the service)</li>
-        <li>Paying Party ID (who is responsible for billing)</li>
-        <li>Data volume (bytes transferred)</li>
-        <li>Connection duration</li>
-        <li>Timestamp</li>
-      </ul>
-      <p>Geographic location of relay server used</p>
-      <h3>Purpose of Data Processing</h3>
-      <ul>
-        <li>Route encrypted data when P2P is impossible</li>
-        <li>Measure data consumption for usage-based billing</li>
-        <li>Provide fallback connectivity</li>
-      </ul>
-      <p>Ensure service availability</p>
-      <h3>What Relay Servers Do NOT Do</h3>
-      <ul>
-        <li>Do NOT decrypt or inspect data content</li>
-        <li>Do NOT store transmitted data</li>
-        <li>Do NOT log message content</li>
-        <li>Do NOT perform deep packet inspection</li>
-      </ul>
-      <p>Do NOT share data with third parties</p>
-      <h3>Data Logging</h3>
-      <p>Temporary Handling:</p>
-      <ul>
-        <li>Data packets are held in memory only during transit (milliseconds)</li>
-        <li>No persistent storage of data content</li>
-      </ul>
-      <p>Encrypted data is immediately forwarded</p>
-      <p>Metadata Logging:</p>
-      <dl>
-        <dt>Using Party ID and Paying Party ID</dt>
-        <dd>Logged for billing</dd>
-        <dt>Data volume</dt>
-        <dd>Logged for billing</dd>
-      </dl>
-      <p>Connection logs: Retained for 90 days for troubleshooting</p>
-      <h3>Usage-Based Billing</h3>
-      <ul>
-        <li>Data consumption is measured and stored</li>
-        <li>Billing is calculated based on data transferred through relay</li>
-        <li>Paying Party is charged according to subscription plan</li>
-      </ul>
-      <p>Detailed usage reports available to Paying Party</p>
-      <h3>Geographic Distribution</h3>
-      <ul>
-        <li>Relay servers are distributed across multiple geographic locations</li>
-        <li>Data is routed through the nearest available relay server</li>
-      </ul>
-      <p>This may involve international data transfers (see Section 24)</p>
-      <h3>Data Retention</h3>
-      <dl>
-        <dt>Real-time data</dt>
-        <dd>Not stored (immediate forwarding)</dd>
-        <dt>Billing metadata (data volume, party IDs)</dt>
-        <dd>7 years (accounting requirements)</dd>
-        <dt>Connection logs</dt>
-        <dd>90 days</dd>
-      </dl>
-      <p>Usage reports: 7 years</p>
-      <h3>Legal Basis</h3>
-      <ul>
-        <li>Contractual necessity (to provide relay service)</li>
-      </ul>
-      <p>Legal obligation (billing and accounting records)</p>
     </section>
     <section id="public-info-server-public-scomm-ai">
       <h2>PUBLIC INFO SERVER (public.scomm.ai)</h2>
@@ -838,7 +670,6 @@
       <ul>
         <li>Prove their identity</li>
         <li>Access commercial add-ons</li>
-        <li>Use SComm Connect product</li>
       </ul>
       <p>Sync settings across devices</p>
       <p>Authentication Methods:</p>
@@ -1086,25 +917,6 @@
         <li>Support key discovery</li>
       </ul>
       <p>Verify sender identity</p>
-      <h3>Network Connectivity (SComm Connect)</h3>
-      <p>Data Collected: IP addresses, device IDs, connection metadata</p>
-      <p>Purpose:</p>
-      <ul>
-        <li>Establish peer-to-peer connections</li>
-        <li>Route connection requests</li>
-        <li>Maintain access control</li>
-        <li>Support multi-device usage</li>
-      </ul>
-      <p>Optimize routing</p>
-      <h3>Relay Services</h3>
-      <p>Data Collected: Party IDs, data volume, connection metadata</p>
-      <p>Purpose:</p>
-      <ul>
-        <li>Provide fallback connectivity</li>
-        <li>Enable usage-based billing</li>
-        <li>Route encrypted data</li>
-      </ul>
-      <p>Ensure service availability</p>
       <h3>Software Distribution</h3>
       <p>Data Collected: Download requests, IP addresses (temporary)</p>
       <p>Purpose:</p>
@@ -1170,8 +982,6 @@ We do not use your personal data for profiling, behavioral tracking, or cross-se
       <ul>
         <li>Provide email functionality through client applications</li>
         <li>Enable encrypted communication</li>
-        <li>Facilitate SComm Connect peer-to-peer connections</li>
-        <li>Relay data when P2P is not possible</li>
       </ul>
       <p>Distribute software updates and AI models</p>
       <h3>Account Management</h3>
@@ -1185,11 +995,10 @@ We do not use your personal data for profiling, behavioral tracking, or cross-se
       <h3>Billing and Subscriptions</h3>
       <ul>
         <li>Process payments through Stripe and PayPal</li>
-        <li>Calculate usage-based billing for relay services</li>
         <li>Generate invoices and receipts</li>
         <li>Manage subscription lifecycle</li>
       </ul>
-      <p>Provide usage reports to Paying Parties</p>
+      <p>Provide billing records to Paying Parties</p>
       <h3>Communication</h3>
       <ul>
         <li>Send transactional emails (receipts, confirmations, alerts)</li>
@@ -1240,7 +1049,6 @@ We do not use your personal data for automated decision-making that produces leg
         <dt>Invoices</dt>
         <dd>7 years</dd>
       </dl>
-      <p>Usage data (relay billing): 7 years</p>
       <h3>Public Keys</h3>
       <dl>
         <dt>Active keys</dt>
@@ -1257,24 +1065,12 @@ We do not use your personal data for automated decision-making that produces leg
       <p>Deleted: When user deletes public key or account</p>
       <h3>IP Addresses</h3>
       <dl>
-        <dt>Connect server (active nodes)</dt>
-        <dd>While Provider Node is online</dd>
-        <dt>Connect server (offline nodes)</dt>
-        <dd>24 hours after disconnection</dd>
         <dt>Download server</dt>
         <dd>30 days</dd>
         <dt>Static website</dt>
         <dd>7 days</dd>
       </dl>
       <p>Public info server: 7 days</p>
-      <h3>Connection Metadata</h3>
-      <dl>
-        <dt>SDP/ICE candidates</dt>
-        <dd>Deleted immediately after connection established</dd>
-        <dt>Connection logs</dt>
-        <dd>90 days</dd>
-      </dl>
-      <p>Relay metadata (billing): 7 years</p>
       <h3>Device Identifiers</h3>
       <dl>
         <dt>Active devices</dt>
@@ -1307,7 +1103,6 @@ We do not use your personal data for automated decision-making that produces leg
       <p>Data in Transit:</p>
       <ul>
         <li>TLS 1.2+ for all HTTPS connections</li>
-        <li>DTLS-SRTP for peer-to-peer data transfers</li>
         <li>End-to-end encryption for emails (user-controlled)</li>
       </ul>
       <p>Perfect forward secrecy</p>
@@ -1460,24 +1255,6 @@ We do not use your personal data for automated decision-making that produces leg
         <li>Attachment names or content</li>
       </ul>
       <p>Folder/label information</p>
-      <h3>Relay Server Content</h3>
-      <p>Relay servers transmit encrypted data and do not have access to decryption keys or the ability to decrypt user communications.</p>
-      <p>Even when data passes through relay servers:</p>
-      <ul>
-        <li>Data is encrypted with DTLS-SRTP</li>
-        <li>We cannot decrypt the content</li>
-        <li>We cannot inspect packet contents</li>
-        <li>Data is immediately forwarded (not stored)</li>
-      </ul>
-      <p>Only metadata is logged for billing (party IDs, data volume)</p>
-      <h3>Connection Content</h3>
-      <p>For SComm Connect peer-to-peer connections:</p>
-      <ul>
-        <li>Data flows directly between nodes (when possible)</li>
-        <li>We only facilitate the initial connection setup</li>
-        <li>We do not inspect or log communication content</li>
-      </ul>
-      <p>End-to-end encryption prevents us from reading data</p>
       <h3>AI Processing</h3>
       <ul>
         <li>By default, AI features run on your device or on a machine you run yourself</li>
@@ -1550,9 +1327,7 @@ We do not use your personal data for automated decision-making that produces leg
         <li>Private key encryption passwords (you choose, we never see)</li>
         <li>OAuth tokens (managed locally)</li>
         <li>Email account credentials</li>
-        <li>Connection content (encrypted, we can&#x27;t read)</li>
       </ul>
-      <p>Personally identifiable relay data</p>
       <h3>Legal Requirements</h3>
       <p>We may disclose information when legally required:</p>
       <ul>
@@ -1670,8 +1445,6 @@ Where permitted by law, we may publish aggregated transparency information regar
       <p>Primary Storage: Canada</p>
       <p>Distributed Servers:</p>
       <dl>
-        <dt>Relay servers</dt>
-        <dd>Multiple geographic locations (US, EU, Asia)</dd>
         <dt>CDN</dt>
         <dd>CloudFlare global network</dd>
       </dl>
@@ -1679,10 +1452,9 @@ Where permitted by law, we may publish aggregated transparency information regar
       <h3>Cross-Border Transfers</h3>
       <p>Your data may be transferred to and processed in countries other than your country of residence:</p>
       <ul>
-        <li>United States (cloud services, relay servers)</li>
-        <li>European Union (relay servers, support services)</li>
+        <li>United States (cloud services)</li>
+        <li>European Union (support services)</li>
       </ul>
-      <p>Other countries where relay servers are located</p>
       <h3>Safeguards</h3>
       <p>For transfers outside Canada/EU/UK:</p>
       <p>Legal Mechanisms:</p>
@@ -1696,20 +1468,6 @@ Where permitted by law, we may publish aggregated transparency information regar
         <li>Encryption in transit (TLS/HTTPS)</li>
         <li>Encrypted private key backups remain encrypted regardless of location</li>
       </ul>
-      <p>DTLS-SRTP encryption for relay data</p>
-      <h3>Relay Server Locations</h3>
-      <p>To optimize performance, relay servers are geographically distributed:</p>
-      <ul>
-        <li>North America</li>
-        <li>Europe</li>
-      </ul>
-      <p>Asia-Pacific</p>
-      <p>When data passes through relay servers:</p>
-      <ul>
-        <li>It&#x27;s encrypted and we cannot read it</li>
-        <li>Location is chosen based on optimal routing</li>
-      </ul>
-      <p>No content is stored (immediate forwarding)</p>
       <h3>Your Rights</h3>
       <p>You have the right to:</p>
       <ul>
@@ -2024,9 +1782,9 @@ Where permitted by law, we may publish aggregated transparency information regar
       </ul>
       <p>Third parties (payment processors, identity providers)</p>
       <h3>Business Purposes</h3>
-      <p>We use personal information for purposes described in Section 17 (How We Use Your Information).</p>
+      <p>We use personal information for purposes described in Section 16 (How We Use Your Information).</p>
       <h3>Sharing for Business Purposes</h3>
-      <p>We share information with service providers for business purposes as described in Section 22 (Data Sharing and Third Parties).</p>
+      <p>We share information with service providers for business purposes as described in Section 21 (Data Sharing and Third Parties).</p>
       <h3>No Sale of Personal Information</h3>
       <ul>
         <li>We do NOT sell personal information as defined by CCPA</li>
@@ -2234,15 +1992,8 @@ Where permitted by law, we may publish aggregated transparency information regar
         <li>✓ Email address hashes (SHA-256, non-reversible)</li>
         <li>✓ Optionally: Encrypted private key backups (with YOUR password using AES-256-GCM)</li>
       </ul>
-      <h5>Connectivity (SComm Connect)</h5>
-      <ul>
-        <li>✓ IP addresses (temporary, for routing)</li>
-        <li>✓ Device identifiers</li>
-        <li>✓ Access Control Lists</li>
-      </ul>
       <h5>Usage &amp; Billing</h5>
       <ul>
-        <li>✓ Relay usage data (for usage-based billing)</li>
         <li>✓ Party IDs (Paying and Using)</li>
       </ul>
       <h5>What We Never Collect</h5>
@@ -2253,7 +2004,6 @@ Where permitted by law, we may publish aggregated transparency information regar
         <li>✗ Unencrypted private cryptographic keys</li>
         <li>✗ Your private key encryption passwords</li>
         <li>✗ Personal data during version update checks</li>
-        <li>✗ Communication content (even through relay servers - it&#x27;s encrypted)</li>
       </ul>
       <h5>Google API Compliance (Scomm.AI)</h5>
       <ul>
@@ -2280,7 +2030,6 @@ Where permitted by law, we may publish aggregated transparency information regar
         <li>✓ Zero-knowledge architecture for private keys</li>
         <li>✓ AES-256-GCM encryption for optional key backups</li>
         <li>✓ TLS/HTTPS for all communications</li>
-        <li>✓ DTLS-SRTP for peer-to-peer transfers</li>
         <li>✓ Short-lived access tokens for enhanced security</li>
         <li>✓ Cryptographically signed authentication tokens</li>
         <li>✓ Client-side processing on all platforms</li>
