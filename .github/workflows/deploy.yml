@@ -1,26 +1,63 @@
 name: Deploy Public Content
 
+# Puts the pages of scomm-ai/public on https://public.scomm.ai (nginx).
+#
+# Every 20 minutes this reads scomm-ai/public directly and uploads only when the
+# live pages differ. This fork does not need to be synced for a page change.
+# Run it by hand from the Actions tab to publish at once.
+
 on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - '.well-known/**'
-      - 'index.html'
-      - 'privacy.html'
-      - 'ToS.html'
-      - 'delete-account.html'
-      - 'EULA.html'
       - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: read
+  actions: write # only to keep the schedule enabled, see the last step
+
+concurrency:
+  group: deploy-public
+  cancel-in-progress: false
+
+env:
+  # index.html is uploaded but not compared: nginx does not serve it yet.
+  PAGES: >-
+    privacy.html ToS.html EULA.html delete-account.html
+    .well-known/assetlinks.json .well-known/apple-app-site-association
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout the pages from scomm-ai/public
         uses: actions/checkout@v4
+        with:
+          repository: scomm-ai/public
+          ref: main
+          persist-credentials: false
+
+      - name: Compare with the live site
+        id: compare
+        run: |
+          stale=""
+          for page in $PAGES; do
+            curl -fsS --retry 3 "https://public.scomm.ai/$page" -o live.tmp || : > live.tmp
+            cmp -s live.tmp "$page" || stale="$stale $page"
+          done
+          rm -f live.tmp
+          echo "Out of date:${stale:- none}"
+          if [ -n "$stale" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup SSH Key
+        if: steps.compare.outputs.deploy == 'true'
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
@@ -30,6 +67,7 @@ jobs:
           ssh-add ~/.ssh/id_rsa
 
       - name: Upload Files to Server
+        if: steps.compare.outputs.deploy == 'true'
         run: |
           echo "=== Uploading .well-known files ==="
           scp -i ~/.ssh/id_rsa -r .well-known root@${{ secrets.SERVER_HOST }}:/var/www/public.scomm.ai/
@@ -52,6 +90,7 @@ jobs:
           echo "✅ Files uploaded to server"
 
       - name: Copy Files to NGINX Root
+        if: steps.compare.outputs.deploy == 'true'
         run: |
           ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
           echo "=== Copying files to NGINX root ==="
@@ -65,6 +104,7 @@ jobs:
           EOF
 
       - name: Verify Files on Server
+        if: steps.compare.outputs.deploy == 'true'
         run: |
           ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
           echo "=== Files in NGINX root ==="
@@ -72,6 +112,7 @@ jobs:
           EOF
 
       - name: Reload NGINX
+        if: steps.compare.outputs.deploy == 'true'
         run: |
           ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
           echo "=== Reloading NGINX ==="
@@ -79,52 +120,25 @@ jobs:
           echo "✅ NGINX reloaded successfully"
           EOF
 
-      - name: Health Check - Well-Known Endpoints
+      - name: Check that the live site matches
+        if: steps.compare.outputs.deploy == 'true'
         run: |
-          ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
-          echo "=== Testing .well-known endpoints ==="
-          echo "Testing assetlinks.json..."
-          curl -s -I https://public.scomm.ai/.well-known/assetlinks.json | head -1
-
-          echo "Testing apple-app-site-association..."
-          curl -s -I https://public.scomm.ai/.well-known/apple-app-site-association | head -1
-          EOF
-
-      - name: Health Check - HTML Pages
-        run: |
-          ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
-          echo "=== Testing HTML pages ==="
-
-          echo "Testing index.html..."
-          curl -s -I https://public.scomm.ai/index.html | head -1
-
-          echo "Testing privacy.html..."
-          curl -s -I https://public.scomm.ai/privacy.html | head -1
-
-          echo "Testing EULA.html..."
-          curl -s -I https://public.scomm.ai/EULA.html | head -1
-
-          echo "Testing ToS.html..."
-          curl -s -I https://public.scomm.ai/ToS.html | head -1
-
-          echo "Testing delete-account.html..."
-          curl -s -I https://public.scomm.ai/delete-account.html | head -1
-          EOF
-
-      - name: Deployment Summary
-        run: |
-          echo "✅ Deployment Complete!"
-          echo ""
-          echo "Deployed files:"
-          echo "  - .well-known/assetlinks.json"
-          echo "  - .well-known/apple-app-site-association"
-          echo "  - index.html"
-          echo "  - privacy.html"
-          echo "  - EULA.html"
-          echo "  - ToS.html"
-          echo "  - delete-account.html"
-          echo ""
-          echo "All files are live at: https://public.scomm.ai/"
+          failed=""
+          for page in $PAGES; do
+            curl -fsS --retry 3 "https://public.scomm.ai/$page" -o live.tmp || : > live.tmp
+            if cmp -s live.tmp "$page"; then echo "OK   $page"; else echo "::error::$page on the live site is not the version in scomm-ai/public"; failed=1; fi
+          done
+          rm -f live.tmp
+          [ -z "$failed" ]
 
       - name: Cleanup
+        if: always()
         run: rm -f ~/.ssh/id_rsa
+
+      # GitHub turns a schedule off after 60 days without a commit in a public
+      # repository. Enabling the workflow again restarts that count.
+      - name: Keep the schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"
