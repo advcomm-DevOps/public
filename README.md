@@ -13,12 +13,16 @@ Cloudflare Worker for serving `.well-known/apple-app-site-association` and `.wel
   - Package name: `ai.scomm`
   - SHA256: `67:F3:76:0B:D4:D5:65:26:EE:66:9D:CC:59:D3:F1:D3:CF:B4:D9:84:3E:88:90:63:4C:EB:F8:E9:E8:34:EA:F2`
 
-## Deploy
+## How a change goes live
 
-```bash
-npm install
-wrangler deploy
-```
+`https://public.scomm.ai` is served by nginx on our own server, not by GitHub
+Pages. The job **Deploy Public Content** in `advcomm-DevOps/public` reads this
+repository every 20 minutes, uploads the pages when the live ones differ, and
+fails if they still do not match afterwards. To publish at once, run it by hand
+from that repository's Actions tab.
+
+It covers `*.html` in the list inside the job, and `.well-known/`. It does not
+cover `oauth2/`: nginx answers `/oauth2/callback` from its own settings.
 
 ## Development
 
