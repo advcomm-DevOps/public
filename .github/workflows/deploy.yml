@@ -2,13 +2,11 @@ name: Deploy Public Content
 
 # Puts the pages of scomm-ai/public on https://public.scomm.ai (nginx).
 #
-# Every 20 minutes this reads scomm-ai/public directly and uploads only when the
-# live pages differ. This fork does not need to be synced for a page change.
-# Run it by hand from the Actions tab to publish at once.
+# Run it by hand after a change in scomm-ai/public: Actions tab, "Run workflow",
+# or `gh workflow run deploy.yml -R advcomm-DevOps/public`. It reads
+# scomm-ai/public directly, so this fork does not need to be synced first.
 
 on:
-  schedule:
-    - cron: '7,27,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  actions: write # only to keep the schedule enabled, see the last step
 
 concurrency:
   group: deploy-public
@@ -43,22 +40,7 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - name: Compare with the live site
-        id: compare
-        run: |
-          stale=""
-          for page in $PAGES; do
-            curl -fsS --retry 3 "https://public.scomm.ai/${page#index.html}" -o live.tmp || : > live.tmp
-            cmp -s live.tmp "$page" || stale="$stale $page"
-          done
-          rm -f live.tmp
-          echo "Out of date:${stale:- none}"
-          if [ -n "$stale" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Setup SSH Key
-        if: steps.compare.outputs.deploy == 'true'
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
@@ -68,7 +50,6 @@ jobs:
           ssh-add ~/.ssh/id_rsa
 
       - name: Upload Files to Server
-        if: steps.compare.outputs.deploy == 'true'
         run: |
           echo "=== Uploading .well-known files ==="
           scp -i ~/.ssh/id_rsa -r .well-known root@${{ secrets.SERVER_HOST }}:/var/www/public.scomm.ai/
@@ -91,7 +72,6 @@ jobs:
           echo "✅ Files uploaded to server"
 
       - name: Copy Files to NGINX Root
-        if: steps.compare.outputs.deploy == 'true'
         run: |
           ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
           echo "=== Copying files to NGINX root ==="
@@ -105,7 +85,6 @@ jobs:
           EOF
 
       - name: Verify Files on Server
-        if: steps.compare.outputs.deploy == 'true'
         run: |
           ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
           echo "=== Files in NGINX root ==="
@@ -113,7 +92,6 @@ jobs:
           EOF
 
       - name: Reload NGINX
-        if: steps.compare.outputs.deploy == 'true'
         run: |
           ssh -i ~/.ssh/id_rsa root@${{ secrets.SERVER_HOST }} << 'EOF'
           echo "=== Reloading NGINX ==="
@@ -122,7 +100,6 @@ jobs:
           EOF
 
       - name: Check that the live site matches
-        if: steps.compare.outputs.deploy == 'true'
         run: |
           failed=""
           for page in $PAGES; do
@@ -135,11 +112,3 @@ jobs:
       - name: Cleanup
         if: always()
         run: rm -f ~/.ssh/id_rsa
-
-      # GitHub turns a schedule off after 60 days without a commit in a public
-      # repository. Enabling the workflow again restarts that count.
-      - name: Keep the schedule enabled
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"
