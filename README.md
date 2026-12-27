@@ -24,6 +24,11 @@ from that repository's Actions tab.
 It covers `*.html` in the list inside the job, and `.well-known/`. It does not
 cover `oauth2/`: nginx answers `/oauth2/callback` from its own settings.
 
+**Planned:** once phones return to `scomm://auth-callback` and the old sign-in
+address is retired, `oauth2/` and `.well-known/` go away and this site moves to
+GitHub Pages. Until then the domain must stay on our server. The steps are in
+`docs/no-server-contact.md` of the app repository, under S8.
+
 ## Development
 
 ```bash
