@@ -16,10 +16,15 @@ Cloudflare Worker for serving `.well-known/apple-app-site-association` and `.wel
 ## How a change goes live
 
 `https://public.scomm.ai` is served by nginx on our own server, not by GitHub
-Pages. The job **Deploy Public Content** in `advcomm-DevOps/public` reads this
-repository every 20 minutes, uploads the pages when the live ones differ, and
-fails if they still do not match afterwards. To publish at once, run it by hand
-from that repository's Actions tab.
+Pages. A push here does not change the live site. After it, run the job **Deploy
+Public Content** in `advcomm-DevOps/public` by hand, from its Actions tab or with:
+
+```bash
+gh workflow run deploy.yml -R advcomm-DevOps/public
+```
+
+The job reads this repository, uploads the pages, and fails if the live pages do
+not match afterwards. That repository does not need to be synced first.
 
 It covers `*.html` in the list inside the job, and `.well-known/`. It does not
 cover `oauth2/`: nginx answers `/oauth2/callback` from its own settings.
