@@ -159,7 +159,7 @@
 <h1>Privacy Policy</h1>
 <p>scomm.ai Applications and Related Services</p>
 <p>Effective Date: February 06, 2026</p>
-<p>Last Updated: November 18, 2026</p>
+<p>Last Updated: December 27, 2026</p>
 </header>
       <nav aria-label="Table of contents">
     <h2>Table of Contents</h2>
@@ -571,7 +571,17 @@
         <li>How the provider uses the data: the provider processes it under its own API terms and privacy policy. Please review the provider's policy before you allow it. Scomm does not sell this data and does not use it to train AI models.</li>
         <li>You can stop sharing at any time by deleting the connection in Settings &gt; AI Assistant, or by turning Sentria off.</li>
       </ul>
-      <p>Model Downloads:</p>
+      <h3>Cloud Voice for Drive Mode (Optional, Your Own ElevenLabs Key)</h3>
+      <p>Drive mode on Android and iOS reads your email aloud. By default it uses a voice on your phone, and the text stays on your phone. You can choose a cloud voice from ElevenLabs instead, with your own ElevenLabs API key.</p>
+      <p>Before anything from your mail is sent, Scomm.AI asks for your permission. If you allow it, the text that Drive speaks is sent to ElevenLabs. It can include names, subjects and email content, including data from your Gmail account. Encrypted emails are not sent unless you allow that separately.</p>
+      <p>The text goes directly from your phone to ElevenLabs over an encrypted connection (HTTPS), with your API key. It does not pass through Scomm servers, and Scomm does not receive or store it. Your voice commands are recognized on your phone and are not sent to ElevenLabs. ElevenLabs handles the text under its own terms and privacy policy.</p>
+      <p>You can stop at any time by choosing a voice on your phone in Drive's settings.</p>
+      <h3>Webhooks to Your Other Tools (Optional)</h3>
+      <p>Scomm.AI can tell other tools you use when something happens in your mailbox, for example when a new email arrives. This is off by default. It works only after you turn on the Events API in Settings and approve the receiving address in a dialog that names it.</p>
+      <p>After that, matching events are sent automatically. Each one contains the type of event, the time and internal message IDs. If the dialog said so and you approved it, it also contains the email's subject, sender, time received and a link that opens the message in Scomm.AI, and its Message-ID if the tool asked for it. This can include data from your Gmail account. The text of the email and its attachments are never sent.</p>
+      <p>Events go directly from your device to the address you approved, over HTTPS. They do not pass through Scomm servers. An address on your own computer may use an unencrypted connection if you allow that in Settings. The operator of the receiving address handles the data under its own terms.</p>
+      <p>You can stop at any time by turning off the Events API in Settings.</p>
+      <h3>AI Model Downloads</h3>
       <ul>
         <li>On-device models are downloaded only when you choose to download them, from GitHub and Hugging Face. See <a href="#static-asset-downloads">Static Asset Downloads</a>.</li>
       </ul>
@@ -705,7 +715,7 @@
       <ul>
         <li>Headers, subject lines, sender information</li>
       </ul>
-      <p>Remain on user&#x27;s device only</p>
+      <p>Not sent to Scomm servers. Sent elsewhere only to your email provider, or to a service you choose and allow</p>
       <p>Email Account Credentials:</p>
       <ul>
         <li>Stored securely on user&#x27;s device</li>
@@ -713,7 +723,7 @@
       </ul>
       <p>OAuth tokens managed locally</p>
       <h3>Local Storage and Optional Encryption</h3>
-      <p>Scomm.AI stores synced email messages and metadata locally on your device for offline access. This data never leaves your device and is not transmitted to Scomm servers.</p>
+      <p>Scomm.AI stores synced email messages and metadata locally on your device for offline access. This data is not transmitted to Scomm servers. It leaves your device only to your email provider, or to a service you choose and allow.</p>
       <p><strong>Optional Per-Mailbox Database Encryption:</strong></p>
       <ul>
         <li>Scomm.AI offers optional per-mailbox database encryption using <strong>AES-256</strong> (via SQLCipher), available in Settings.</li>
@@ -750,13 +760,7 @@
       </ul>
       <p>Models are updated via download server</p>
       <h3>Version Update Checks</h3>
-      <ul>
-        <li>Applications check <a href="https://scomm-ai.github.io/version/index.json">https://scomm-ai.github.io/version/index.json</a></li>
-        <li>HTTPS GET request</li>
-        <li>No personal data transmitted</li>
-        <li>No Application data sent during request</li>
-      </ul>
-      <p>No logging of individual update checks</p>
+      <p>The desktop app looks up the latest version number in the public DNS record <code>_release.scomm.ai</code>, shortly after it starts and then once a day. If a lookup fails, it tries again after an hour. The question goes through your computer's normal DNS service and contains nothing about you. You can turn it off in Settings.</p>
       <h3>Platform-Specific Privacy</h3>
       <p>Desktop Applications:</p>
       <ul>
@@ -783,7 +787,7 @@
         <li><code>https://mail.google.com/</code> — Full mailbox synchronization and IMAP access. Used where needed for background mailbox sync to keep your local inbox up to date.</li>
       </ul>
       <h3>On-Device Processing Only</h3>
-      <p>All Gmail and contact data accessed through these scopes is stored and processed <strong>only on the user’s device</strong>. Specifically:</p>
+      <p>All Gmail and contact data accessed through these scopes is stored on the user’s device and processed there, except when the user sends it to a service they chose and allowed: an AI provider, ElevenLabs or a webhook address. Specifically:</p>
       <ul>
         <li>Scomm.AI calls Google APIs <strong>directly from the user’s device</strong> — Scomm servers do not receive, proxy, or store Gmail message content.</li>
         <li>Mailbox OAuth tokens (including refresh tokens) are stored only on the user’s device using the platform’s secure storage (Keychain on macOS/iOS, Keystore on Android, Credential Manager on Windows/Linux).</li>
@@ -801,6 +805,7 @@
         <li>Providing contact autocomplete when composing</li>
         <li>Local spam and phishing detection</li>
         <li>Local AI-powered search</li>
+        <li>Features you turn on: cloud AI, the Drive mode voice and webhooks</li>
       </ul>
       <p>These scopes are NEVER used for:</p>
       <ul>
@@ -861,7 +866,7 @@
       <p>In compliance with Google API Services User Data Policy, we declare:</p>
       <h3>What We DO:</h3>
       <ul>
-        <li>✓ Process email data only on your device, except when you send it to an AI provider you chose and allowed</li>
+        <li>✓ Process email data only on your device, except when you send it to a service you chose and allowed (an AI provider, ElevenLabs or a webhook address)</li>
         <li>✓ Use data only for email functionality</li>
         <li>✓ Encrypt data in transit (TLS/HTTPS)</li>
         <li>✓ Allow users to delete their data anytime</li>
@@ -877,7 +882,7 @@
         <li>✗ Use data for targeted advertising</li>
         <li>✗ Perform analytics on email content</li>
         <li>✗ Use data for credit or lending decisions</li>
-        <li>✗ Transfer email data to third parties, except to an AI provider you choose and explicitly allow, only to provide the AI feature you request</li>
+        <li>✗ Transfer email data to third parties, except to a service you choose and explicitly allow, only to provide the feature you request</li>
         <li>✗ Track or monitor user email activity</li>
         <li>✗ Use email data to train AI models</li>
         <li>✗ Sell user data</li>
@@ -1235,13 +1240,13 @@ We do not use your personal data for automated decision-making that produces leg
         <li>Read email content</li>
         <li>Store email on our servers</li>
         <li>Analyze email for advertising</li>
-        <li>Share email with third parties</li>
+        <li>Share email with third parties, unless you choose and allow a service</li>
       </ul>
       <p>Use email to train AI models</p>
       <p>Your emails:</p>
       <ul>
         <li>Remain on your email provider&#x27;s servers (Gmail, Microsoft, IMAP server)</li>
-        <li>Are processed entirely on your device</li>
+        <li>Are processed on your device, except by a service you choose and allow</li>
         <li>Are encrypted end-to-end (if you enable encryption)</li>
       </ul>
       <p>Are subject to your email provider&#x27;s privacy policy</p>
@@ -1319,9 +1324,29 @@ We do not use your personal data for automated decision-making that produces leg
         <dd>To provide the AI feature you request (for example, summarize or draft a reply)</dd>
       </dl>
       <p>Safeguards: off by default; per-provider consent screen before anything is sent; sent directly from your device over HTTPS, never through Scomm servers; you can revoke at any time. The provider's own API terms and privacy policy apply.</p>
+      <p>ElevenLabs (only if you choose its voice for Drive mode):</p>
+      <dl>
+        <dt>Who</dt>
+        <dd>ElevenLabs, with your own API key</dd>
+        <dt>What</dt>
+        <dd>The text Drive speaks, which can include names, subjects and email content</dd>
+        <dt>Why</dt>
+        <dd>To read your email aloud</dd>
+      </dl>
+      <p>Safeguards: off by default; your permission before anything from your mail is sent; separate permission for encrypted emails; sent directly from your phone over HTTPS, never through Scomm servers; you can stop at any time. ElevenLabs' own terms and privacy policy apply.</p>
+      <p>Webhook Addresses You Approve (only if you turn on the Events API):</p>
+      <dl>
+        <dt>Who</dt>
+        <dd>The operator of the address you approved</dd>
+        <dt>What</dt>
+        <dd>Event type, time and message IDs. If you approved it, also the subject, sender, time received, a link that opens the message in Scomm.AI, and the Message-ID</dd>
+        <dt>Why</dt>
+        <dd>To pass mail events to the tool you chose</dd>
+      </dl>
+      <p>Safeguards: off by default; approval for each address; email text and attachments never included; sent directly from your device, never through Scomm servers; you can stop at any time. The operator's own terms apply.</p>
       <h3>What We NEVER Share</h3>
       <ul>
-        <li>Email content or communications (Scomm never receives it; only your device sends it, to an AI provider you allowed)</li>
+        <li>Email content or communications (Scomm never receives it; only your device sends it, to a service you allowed)</li>
         <li>Email metadata or headers (same exception as above)</li>
         <li>Private cryptographic keys (we don&#x27;t have access)</li>
         <li>Private key encryption passwords (you choose, we never see)</li>
@@ -2007,9 +2032,9 @@ Where permitted by law, we may publish aggregated transparency information regar
       </ul>
       <h5>Google API Compliance (Scomm.AI)</h5>
       <ul>
-        <li>✓ Process Gmail data only on your device — Scomm.AI calls Google APIs directly from the device</li>
+        <li>✓ Process Gmail data on your device, except when you send it to a service you chose and allowed — Scomm.AI calls Google APIs directly from the device</li>
         <li>✓ Use Gmail scopes only for email functionality</li>
-        <li>✓ Never share Gmail data with third parties</li>
+        <li>✓ Never share Gmail data with third parties, except a service you choose and explicitly allow</li>
         <li>✓ Never use Gmail data for advertising, analytics, or AI training</li>
         <li>✓ Scomm servers never receive Gmail content or mailbox OAuth refresh tokens</li>
         <li>✓ Allow data deletion anytime via Settings → Remove mailbox from device</li>
