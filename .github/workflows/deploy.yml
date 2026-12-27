@@ -24,9 +24,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # index.html is uploaded but not compared: nginx does not serve it yet.
+  # index.html is read from "/": nginx answers 404 for /index.html. An nginx
+  # package update can replace it with the default page, so it is compared too.
   PAGES: >-
-    privacy.html ToS.html EULA.html delete-account.html
+    index.html privacy.html ToS.html EULA.html delete-account.html
     .well-known/assetlinks.json .well-known/apple-app-site-association
 
 jobs:
@@ -47,7 +48,7 @@ jobs:
         run: |
           stale=""
           for page in $PAGES; do
-            curl -fsS --retry 3 "https://public.scomm.ai/$page" -o live.tmp || : > live.tmp
+            curl -fsS --retry 3 "https://public.scomm.ai/${page#index.html}" -o live.tmp || : > live.tmp
             cmp -s live.tmp "$page" || stale="$stale $page"
           done
           rm -f live.tmp
@@ -125,7 +126,7 @@ jobs:
         run: |
           failed=""
           for page in $PAGES; do
-            curl -fsS --retry 3 "https://public.scomm.ai/$page" -o live.tmp || : > live.tmp
+            curl -fsS --retry 3 "https://public.scomm.ai/${page#index.html}" -o live.tmp || : > live.tmp
             if cmp -s live.tmp "$page"; then echo "OK   $page"; else echo "::error::$page on the live site is not the version in scomm-ai/public"; failed=1; fi
           done
           rm -f live.tmp
