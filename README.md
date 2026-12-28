@@ -13,12 +13,26 @@ Cloudflare Worker for serving `.well-known/apple-app-site-association` and `.wel
   - Package name: `ai.scomm`
   - SHA256: `67:F3:76:0B:D4:D5:65:26:EE:66:9D:CC:59:D3:F1:D3:CF:B4:D9:84:3E:88:90:63:4C:EB:F8:E9:E8:34:EA:F2`
 
-## Deploy
+## How a change goes live
+
+`https://public.scomm.ai` is served by nginx on our own server, not by GitHub
+Pages. A push here does not change the live site. After it, run the job **Deploy
+Public Content** in `advcomm-DevOps/public` by hand, from its Actions tab or with:
 
 ```bash
-npm install
-wrangler deploy
+gh workflow run deploy.yml -R advcomm-DevOps/public
 ```
+
+The job reads this repository, uploads the pages, and fails if the live pages do
+not match afterwards. That repository does not need to be synced first.
+
+It covers `*.html` in the list inside the job, and `.well-known/`. It does not
+cover `oauth2/`: nginx answers `/oauth2/callback` from its own settings.
+
+**Planned:** once phones return to `scomm://auth-callback` and the old sign-in
+address is retired, `oauth2/` and `.well-known/` go away and this site moves to
+GitHub Pages. Until then the domain must stay on our server. The steps are in
+`docs/no-server-contact.md` of the app repository, under S8.
 
 ## Development
 
