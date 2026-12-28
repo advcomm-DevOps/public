@@ -2,125 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>scomm.ai Public Endpoint</title>
+<title>Scomm.AI: an email app for the address you already have</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="description" content="Scomm.AI is an email client for Windows, macOS, Linux, Android and iPhone. It works with Gmail, Outlook and IMAP mailboxes, connects directly to your email provider and can encrypt it end to end.">
 <style>
-body {
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f5f7fb;
-    color: #333;
-    margin: 0;
-    padding: 0;
-}
-
-.container {
-    max-width: 760px;
-    margin: 80px auto;
-    background: white;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-}
-
-h1 {
-    margin-top: 0;
-}
-
-code {
-    background: #f0f0f0;
-    padding: 4px 6px;
-    border-radius: 4px;
-}
-
-ul {
-    line-height: 1.8;
-}
-
-.footer {
-    margin-top: 40px;
-    font-size: 14px;
-    color: #666;
-}
+:root { --navy: #0f253f; --teal: #00737a; --blue: #1f4fa3; --soft: #4f5b69; --line: #d5dae0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--navy); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header, section, footer { padding: 48px max(6vw, 20px); }
+header > *, section > *, footer > * { max-width: 960px; margin-left: auto; margin-right: auto; }
+header { background: var(--navy); color: #fff; }
+.name { font-size: 24px; font-weight: 700; }
+h1 { font-size: clamp(32px, 5.4vw, 50px); line-height: 1.12; margin-top: 28px; margin-bottom: 16px; }
+header p { font-size: 19px; color: #dce5ee; margin-top: 0; margin-bottom: 26px; }
+header p span, section > p > span { display: block; max-width: 68ch; }
+h2 { font-size: 28px; line-height: 1.2; margin-top: 0; margin-bottom: 14px; }
+a { color: var(--blue); }
+header a { display: inline-block; background: #fff; color: var(--navy); font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 6px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 8px; max-width: 70ch; }
+.features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px 40px; }
+.features li { margin: 0; border-top: 2px solid var(--teal); padding-top: 12px; }
+.features b { display: block; font-size: 19px; }
+table { width: 100%; border-collapse: collapse; margin-top: 18px; margin-bottom: 18px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+.google { background: #f4f5f7; }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 14px; }
+a:focus-visible { outline: 3px solid #6cbedf; outline-offset: 3px; }
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<header>
+<div class="name">Scomm.AI</div>
+<h1>An email app for the address you already have</h1>
+<p><span>Scomm.AI works with Gmail, Outlook and IMAP mailboxes on Windows, macOS, Linux, Android and iPhone. It keeps a copy of your mail on your device and connects directly to your email provider.</span></p>
+<div><a href="https://www.scomm.ai/download">Download Scomm.AI</a></div>
+</header>
 
-<h1>scomm.ai Public Endpoint</h1>
-
-<p>
-This domain is used for <strong>OAuth redirects</strong> and
-<strong>mobile app link verification</strong> for the
-<strong>scomm.ai communication platform</strong>.
-</p>
-
-<h2>Well-Known Resources</h2>
-
-<p>
-These files allow Android and iOS devices to securely verify
-ownership of this domain and route HTTPS links into the app.
-</p>
-
-<ul>
-<li>
-<a href="/.well-known/assetlinks.json">
-/.well-known/assetlinks.json
-</a>
-<br>
-Android App Links verification
-</li>
-
-<li>
-<a href="/.well-known/apple-app-site-association">
-/.well-known/apple-app-site-association
-</a>
-<br>
-Apple Universal Links verification
-</li>
-
-<li>
-<a href="https://scomm-ai.github.io/version/.well-known/static-assets.json">
-https://scomm-ai.github.io/version/.well-known/static-assets.json
-</a>
-<br>
-Signed catalog of downloadable static assets (SHA-256 + URLs)
-</li>
+<section>
+<h2>What the app does</h2>
+<ul class="features">
+<li><b>Brings your mailboxes together</b>Read, search, organize and write email from Gmail, Outlook, Microsoft 365 and IMAP accounts in one app.</li>
+<li><b>Works offline</b>Your mail is kept on your device, so you can read and search it without a connection.</li>
+<li><b>Encrypts end to end</b>Sign and encrypt email with OpenPGP or S/MIME. Your private keys stay with you.</li>
+<li><b>Helps with AI, if you want</b>Summaries, search and draft replies. Use a model on your own computer, or a provider you choose with your own key.</li>
 </ul>
+</section>
 
-<h2>OAuth Redirect Endpoints</h2>
-
-<p>
-The following paths are used as OAuth redirect URIs:
-</p>
-
+<section class="google">
+<h2>How Scomm.AI uses your Google account</h2>
+<p><span>If you add a Gmail mailbox, Google asks you to allow these permissions. The app uses them only for features you see and use in it.</span></p>
+<table>
+<thead><tr><th scope="col">Permission</th><th scope="col">Why the app needs it</th></tr></thead>
+<tbody>
+<tr><td>Read, compose and send email from your Gmail account</td><td>To show your mail, sort and label it, move it to Trash, and send what you write</td></tr>
+<tr><td>See your contacts</td><td>To suggest recipients while you write</td></tr>
+<tr><td>See your email address and basic profile</td><td>To know which mailbox you added</td></tr>
+</tbody>
+</table>
 <ul>
-<li><code>/oauth2/google</code></li>
-<li><code>/oauth2/microsoft</code></li>
-<li><code>/oauth2/yahoo</code></li>
-<li><code>/oauth2/imap</code></li>
+<li>The app talks to Google directly from your device. Your Gmail messages and your Google sign-in never pass through Scomm servers.</li>
+<li>Mail content leaves your device only to your email provider, or to a service you choose and allow, such as an AI provider.</li>
+<li>We do not sell your data, use it for advertising, or use it to train AI models.</li>
+<li>To delete your Gmail data from a device, remove the mailbox in the app’s settings. You can also withdraw access in your <a href="https://myaccount.google.com/connections">Google Account</a>.</li>
 </ul>
+<p><span>Scomm.AI’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Read the full <a href="/privacy.html">Privacy Policy</a>.</span></p>
+</section>
 
-<p>
-When opened on a supported device, these URLs automatically
-launch the scomm application using secure deep linking.
-</p>
-
-<div class="footer">
-<p>
-If you reached this page manually, you probably meant to open
-the scomm application.
-</p>
-
-<p>
-Learn more at:
-<a href="https://scomm.ai">https://scomm.ai</a>
-</p>
-</div>
-
-</div>
+<footer>
+<nav aria-label="Legal and help">
+<a href="/privacy.html">Privacy Policy</a>
+<a href="/ToS.html">Terms of Service</a>
+<a href="/EULA.html">License Agreement</a>
+<a href="/delete-account.html">Delete your account</a>
+<a href="https://www.scomm.ai/">www.scomm.ai</a>
+</nav>
+<p>Privacy questions: <a href="mailto:privacy@scomm.ai">privacy@scomm.ai</a></p>
+</footer>
 
 </body>
 </html>
